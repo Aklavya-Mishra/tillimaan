@@ -2,7 +2,7 @@ name: Daily part
 
 on:
   schedule:
-    # Target: 13:47 UTC = 19:17 IST.
+    # Target: 14:00 UTC = 19:30 IST.
     # GitHub cron is best-effort and has started runs 6-9h late, so we fire
     # several early triggers. Each run sleeps until the target time, then posts.
     # Runs that start after the posting window skip (see "Wait for post time").
