@@ -1,0 +1,206 @@
+"""TILLIMAAN S1E2 - JUDWA (The Twins).
+Door II: two dagger twins who move as one. Tilli is cut, kicked down, stabbed from behind,
+then makes them strike each other. Ends with Chhoti's ribbon and Door III's chain.
+Usage: python ep02.py sheet [frames] | audio | video
+"""
+from s1lib import *
+
+ep = Ep(2, 'JUDWA')
+sc = ep.sc
+k, T = ep.k, ep.tilli
+A = ep.char('twinA', CHAR, eyes=RED, weapon='dagger', hidden_until=58)
+B = ep.char('twinB', CHAR, eyes=RED, weapon='dagger', hidden_until=58)
+mask = ep.char('mask', CHAR, sword=False, mask=True, scale=1.08, hidden_until=900)
+
+# ------------------------------------------------------------------ 1. door II, twins drop in
+ep.title_card(dark=True)
+sc.theme(0, 'dark')
+DX = 9.0
+sc.add_fx(Door(0, 120, DX, numeral='II', w=2.4, h=4.2, open_at=-60, open_dur=10, glow=RED, glow_until=60,
+               pairs=((-.45, .42), (.5, .47))))
+ep.walk(T, 0, 48, -.5, 3.8, R, step=8)
+T.tremble.append((0, 48, .006))
+k(T, 54, 'guard', 4.0, face=R, ease='io')
+sc.cut(0, 3.0, 1.7, 230, 0)
+sc.camkey(50, 4.8, 1.9, 250, 0, 'io')
+sc.sfx(10, 'heartbeat', gain=.5)
+sc.sfx(52, 'shing', dur=.6, gain=.5, verb=.4)
+for ch, xl, rot in ((A, 2.6, -340), (B, 5.6, -170)):
+    k(ch, 0, 'crouch', DX, face=Lf)
+    k(ch, 58, 'crouch', DX - .2, face=Lf, ease='step')
+    k(ch, 62, 'tuck', lerp(DX, xl, .5), 3.0, face=Lf, ease='out', rot=rot * .5)
+    k(ch, 69, 'tuck', xl + .2, 1.0, face=Lf, ease='in', rot=rot)
+    k(ch, 72, 'land', xl, face=Lf if ch is B else R, ease='out')
+    k(ch, 84, 'low_stance', xl, face=Lf if ch is B else R, ease='io')
+k(T, 64, 'guard', 4.0, face=R)
+k(T, 72, 'guard', 4.0, face=Lf, ease='snap')
+k(T, 80, 'guard', 4.0, face=R, ease='snap')
+sc.sfx(58, 'whoosh', dur=.5, f0=300, f1=1500, gain=.8)
+sc.sfx(72, 'thud', f0=120, gain=.6)
+sc.sfx(73, 'thud', f0=130, gain=.6)
+sc.slowmo(62, 70, .35)
+sc.cut(58, 6.4, 2.0, 230, -4)
+sc.cut(72, 4.0, 1.4, 260, 0)
+ep.boss_card(78, 'II', 'JUDWA')
+A.tremble.append((84, 110, .006)); B.tremble.append((84, 110, .006))
+
+# ------------------------------------------------------------------ 2. sync attack: cut from behind
+sc.theme(110, 'light')
+k(A, 112, 'windup_h', 3.0, face=R, ease='snap')
+k(A, 118, 'slash_h', 3.3, face=R, ease='snap')
+k(B, 112, 'windup_h', 5.0, face=Lf, ease='snap')
+k(B, 116, 'slash_h', 4.8, face=Lf, ease='snap')
+A.trails.append((112, 118)); B.trails.append((112, 116))
+k(T, 114, 'parry_mid', 4.0, face=R, ease='snap')
+ep.swing(112)
+ep.clash(116, B, T, freq=560)
+ep.hurt(118, (3.8, 1.15), cut=True, dirx=1)
+k(T, 121, 'stagger', 4.15, face=R, ease='snap')
+k(A, 128, 'low_stance', 3.0, face=R, ease='io')
+k(B, 128, 'low_stance', 5.4, face=Lf, ease='io')
+sc.cut(110, 4.1, 1.3, 330, 5)
+sc.cut(118, 3.8, 1.2, 420, -6)
+sc.slowmo(117, 121, .3)
+# twins regroup side by side and attack as one: high + low, then a kick
+ep.walk(A, 130, 146, 3.0, 5.6, R, step=4, run=True)
+k(A, 150, 'guard', 5.7, face=Lf, ease='snap')
+k(B, 150, 'guard', 6.2, face=Lf, ease='io')
+k(T, 140, 'guard', 4.0, face=R, ease='io')
+sc.cut(130, 5.0, 1.4, 250, 0)
+k(A, 156, 'windup_h', 5.4, face=Lf, ease='snap')
+k(A, 160, 'overhead_mid', 4.9, face=Lf, ease='snap')
+k(B, 156, 'rise_slash_w', 5.9, face=Lf, ease='snap')
+k(B, 161, 'slash_h', 5.0, face=Lf, ease='snap')
+A.trails.append((156, 160)); B.trails.append((156, 161))
+k(T, 159, 'parry_high', 4.1, face=R, ease='snap')
+ep.clash(160, A, T, freq=500)
+ep.hurt(161, (4.3, .55), cut=True, dirx=-1)
+k(A, 164, 'chamber', 4.9, face=Lf, ease='snap')
+k(A, 167, 'kick', 4.8, face=Lf, ease='snap')
+k(T, 166, 'stagger', 4.15, face=R)
+TX = ep.knock(T, 167, 4.15, R, dist=2.2)
+ep.hurt(167, (4.2, 1.0), dirx=-1)
+k(A, 176, 'low_stance', 4.9, face=Lf, ease='io')
+k(B, 176, 'low_stance', 5.5, face=Lf, ease='io')
+sc.cut(156, 4.8, 1.3, 300, -4)
+sc.cut(167, 3.0, 1.2, 270, 6)
+sc.slowmo(160, 168, .3)
+
+# ------------------------------------------------------------------ 3. get up, duel A, stabbed from behind
+g = ep.getup(T, 186, TX, R)
+ep.walk(A, 190, 206, 4.9, TX + 1.3, Lf, step=4)
+k(B, 196, 'low_stance', 5.5, face=Lf)
+sc.cut(186, TX + 1.0, 1.4, 260, 3)
+fend, xa, xt = ep.exchange(212, A, T, TX + 1.3, TX, 4, gap=8, start=0)
+# B leaps over to Tilli's back
+k(B, 214, 'crouch', 5.5, face=Lf)
+k(B, 222, 'tuck', lerp(5.5, xt - 1.2, .5), 3.0, face=Lf, ease='out', rot=-160)
+k(B, 229, 'land', xt - 1.0, face=R, ease='in')
+sc.sfx(222, 'whoosh', dur=.4, f0=300, f1=1400, gain=.7)
+FS = fend + 4
+k(B, FS - 3, 'windup_h', xt - .9, face=R, ease='snap')
+k(B, FS, 'slash_h', xt - .55, face=R, ease='snap')
+B.trails.append((FS - 3, FS))
+ep.hurt(FS, (xt - .1, 1.0), big=True, cut=True, dirx=1)
+k(T, FS + 3, 'stagger', xt + .05, face=R, ease='snap')
+k(T, FS + 10, 'kneel_hurt', xt + .1, face=R, ease='in')
+k(T, FS + 18, 'lie_front', xt + .7, face=R, ease='in')
+sc.sfx(FS + 18, 'thud', f0=100, gain=.7)
+sc.slowmo(FS - 1, FS + 5, .25)
+sc.cut(212, xt + .6, 1.3, 300, 0)
+sc.camkey(fend, xt + .4, 1.3, 330, 4, 'io')
+sc.cut(FS, xt - .4, 1.1, 420, -8)
+sc.cut(FS + 12, xt + .6, .8, 300, 0)
+sc.add_fx(Grade(FS + 12, 40, 'blur', amount=.6, fade=8))
+sc.sfx(FS + 16, 'heartbeat', gain=.8)
+sc.sfx(FS + 34, 'heartbeat', gain=.8)
+
+# ------------------------------------------------------------------ 4. both close in -> strike each other
+TL = xt + .7                       # Tilli's lying x (hip)
+F0 = FS + 44
+k(A, FS + 4, 'slash_h', xa, face=Lf)
+ep.walk(A, FS + 20, F0 - 6, xa, TL + 1.4, Lf, step=6)
+ep.walk(B, FS + 20, F0 - 6, xt - .55, TL - 1.4, R, step=6)
+k(A, F0, 'windup_h', TL + 1.3, face=Lf, ease='io')
+k(B, F0, 'windup_h', TL - 1.3, face=R, ease='io')
+k(T, F0, 'lie_front', TL, face=R)
+T.tremble.append((FS + 20, F0, .01))
+sc.cut(F0 - 16, TL, 1.6, 210, 0)
+sc.sfx(F0 - 8, 'heartbeat', gain=1.0)
+sc.add_fx(Text(F0 - 10, 12, '...', y=H * .7, size=90, color='#111111', fade=3))
+FH = F0 + 6
+k(A, FH, 'slash_h', TL + .35, face=Lf, ease='snap')
+k(B, FH, 'slash_h', TL - .35, face=R, ease='snap')
+A.trails.append((F0, FH)); B.trails.append((F0, FH))
+k(T, F0 + 2, 'crouch', TL, face=R, ease='snap')
+k(T, F0 + 5, 'tuck', TL + .1, 2.4, face=R, ease='out', rot=-150)
+k(T, F0 + 11, 'tuck', TL + 1.4, 2.0, face=R, ease='lin', rot=-330)
+k(T, F0 + 16, 'land', TL + 2.2, face=Lf, ease='in')
+ep.swing(F0 + 1, 1.0)
+sc.sfx(F0 + 3, 'whoosh', dur=.4, f0=200, f1=1200, gain=.8)
+sever(sc, B, FH + 1, 'head', vel=(-1.2, 3.2), spin=520)
+k(B, FH + 8, 'kneel_hurt', TL - .35, face=R, ease='in')
+k(B, FH + 24, 'kneel_hurt', TL - .35, face=R)
+k(B, FH + 34, 'lie_front', TL - .1, face=R, ease='in')
+ep.hurt(FH, (TL + .4, 1.0), cut=True, dirx=1, hero=False)
+sc.add_fx(Flash(FH + 1, 12, 'radial', center=(TL, 1.1), strength=1.0))
+sc.slowmo(F0 + 3, FH + 8, .2)
+sc.cut(F0 + 2, TL, 1.4, 300, -4)
+sc.cut(FH + 8, TL + .8, 1.4, 260, 5)
+sc.sfx(FH + 34, 'thud', f0=90, gain=.6)
+
+# ------------------------------------------------------------------ 5. A alone and furious -> arm, then head
+k(A, FH + 14, 'slash_h', TL + .35, face=Lf)
+k(A, FH + 20, 'roar', TL + .35, face=Lf, ease='snap')
+A.tremble.append((FH + 20, FH + 34, .02))
+sc.sfx(FH + 20, 'boom', f0=60, gain=.6, verb=.5)
+k(A, FH + 34, 'guard', TL + .5, face=R, ease='snap')
+k(T, FH + 30, 'guard', TL + 2.2, face=Lf, ease='io')
+sc.cut(FH + 18, TL + .5, 1.6, 360, 6)
+sc.cut(FH + 34, TL + 1.3, 1.3, 270, 0)
+fe, xa2, xt2 = ep.exchange(FH + 36, A, T, TL + .5, TL + 2.2, 3, gap=7, start=1)
+KA = fe + 6
+ep.kill(T, A, KA, 'arm', reach=1.0)
+ep.kill(T, A, KA + 22, 'head', reach=.95, slow=True)
+sc.add_fx(Flash(KA + 23, 10, 'radial', center=(xa2, 1.0)))
+sc.cut(KA - 4, xa2 + .4, 1.2, 330, -5)
+sc.cut(KA + 18, xa2 + .3, 1.2, 300, 6)
+sc.camkey(KA + 50, xa2 + .3, 1.1, 260, 3, 'io')
+
+# ------------------------------------------------------------------ 6. the ribbon, Door III
+RB = xt2 + 3.2
+FR = KA + 56
+sc.add_fx(Block(0, FR + 40, [(RB - .12, .005, RB + .12, .03, '#b394c4')], layer=1))
+k(T, KA + 36, 'follow', xt2 - .3, face=Lf)
+k(T, FR - 22, 'stagger', xt2 - .2, face=R, ease='io')
+ep.walk(T, FR - 18, FR, xt2, RB - .25, R, step=6)
+k(T, FR + 10, 'kneel_hurt', RB - .2, face=R, ease='io')
+k(T, FR + 40, 'kneel_hurt', RB - .2, face=R, R=(.30, -.10))
+k(T, FR + 52, 'stand', RB - .2, face=R, ease='io', sw=-75)
+T.ribbon = lambda t: LILAC if FR + 40 <= t < 20000 else None
+sc.cut(FR, RB, .6, 520, 0)
+sc.camkey(FR + 40, RB, .7, 600, 0, 'io')
+sc.add_fx(Bubble(FR + 14, 32, T, 'CHHOTI...', size=72, up=230))
+sc.sfx(FR + 40, 'shing', dur=.9, gain=.4, verb=.6)
+D3 = RB + 5.0
+FD = FR + 56
+sc.theme(FD, 'dark')
+sc.add_fx(Door(FD, 200, D3, numeral='III', w=2.4, h=4.2, open_at=FD + 6, open_dur=30, glow=RED, pairs=((0, .62),)))
+sc.add_fx(Chain(FD + 20, 200, lambda f: ((D3, .12), (D3 - min(2.0, (f - FD - 20) * .08), .03))))
+k(T, FD + 4, 'guard', RB, face=R, ease='snap')
+sc.cut(FD, D3 - 1.0, 2.0, 230, 0)
+sc.camkey(FD + 40, D3 - 1.2, 2.0, 280, 0, 'io')
+sc.sfx(FD + 6, 'scrape', dur=1.0, gain=.45)
+sc.sfx(FD + 20, 'scrape', dur=1.2, gain=.35)
+sc.sfx(FD + 34, 'drone', dur=1.2, gain=.5, verb=.4)
+FM = FD + 48
+ep.mask_shot(mask, FM, 34, bubble='KEEP CLIMBING, BOY.')
+END = ep.end_card(FM + 34, 3)
+
+# ------------------------------------------------------------------ extra fight rounds
+ep.skips.append((30, 46))
+ep.fight_round(128, T, B, seconds=10, hero_hits=1, seed=21)
+ep.fight_round(fend, T, A, seconds=10, hero_hits=1, seed=22)
+
+ep.finish([(0, 'tension'), (58, 'boss'), (110, 'fight'), (FS + 10, 'sad'), (F0 - 16, 'tension'),
+           (F0 + 2, 'heroic'), (FR - 10, 'sad'), (FD, 'tension'), (FM + 40, 'sting')], end=END)

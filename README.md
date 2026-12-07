@@ -5,9 +5,9 @@ Posts one part of the TILLIMAAN stick-fight series a day to Instagram, same setu
 - `posts.json` - the queue (video, cover, caption, first comment), in order.
 - `posted.json` - what is already live. The workflow commits it after each post and deletes that part's video + cover.
 - `scripts/post_instagram.py` - Instagram Graph API upload (resumable reel upload, publish, first comment).
-- `.github/workflows/daily-reel.yml` - daily at 13:47 UTC (19:17 IST). Several early cron triggers wait for that time; the 12 h gap check blocks double posts.
+- `.github/workflows/daily-reel.yml` - daily at 14:00 UTC (19:30 IST). Several early cron triggers wait for that time; the 12 h gap check blocks double posts.
 
-Videos are rendered by `F:\Instagram\stickfight\engine\season1\partNN.py` and copied to `reels/s1_partNN.mp4`; covers are frames of the title card.
+Videos are rendered by `engine/epNN.py` (copy of the local stickfight folder, Python + skia). The trimmed cut is in `reels/s1_partNN.mp4`; covers are the title-card frame at 0.75s.
 
 ## One-time setup
 
@@ -24,3 +24,7 @@ Videos are rendered by `F:\Instagram\stickfight\engine\season1\partNN.py` and co
 python scripts/post_instagram.py --dry-run   # show the next part
 python scripts/post_instagram.py --verify    # full rehearsal, nothing goes live (needs env vars)
 ```
+
+## Season 1 (Das Darwaze)
+
+10 parts, 21-39s each: the trimmed cut, without the procedural filler fight rounds. Render the trimmed cut with `SHORT=1 python ep10.py video` (EP10 only has the flag; for EP1-9 the trim was made with ffmpeg from the full renders). EP10 ends on "SEASON 2? Comment "SEASON 2" if you want it".

@@ -31,9 +31,9 @@ jobs:
     env:
       # scheduled runs have no inputs, so they always post
       MODE: ${{ inputs.mode || 'post' }}
-      TARGET_UTC: "13:47"     # 19:17 IST
-      LATE_GRACE_MIN: "300"   # late runs still post until 18:47 UTC (00:17 IST); 12h gap check blocks dupes
-      MAX_WAIT_MIN: "350"     # runs from ~07:57 UTC sleep to target; earlier ones exit
+      TARGET_UTC: "14:00"     # 19:30 IST (matches the "7:30 PM" end cards)
+      LATE_GRACE_MIN: "300"   # late runs still post until 19:00 UTC (00:30 IST); 12h gap check blocks dupes
+      MAX_WAIT_MIN: "350"     # runs from ~08:10 UTC sleep to target; earlier ones exit
     steps:
       - name: Wait for post time
         id: gate
